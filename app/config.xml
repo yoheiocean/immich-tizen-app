@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <widget xmlns="http://www.w3.org/ns/widgets" xmlns:tizen="http://tizen.org/ns/widgets"
-        id="https://github.com/yoheiocean/immich-tizen-app" version="1.1.0" viewmodes="maximized">
+        id="https://github.com/yoheiocean/immich-tizen-app" version="1.1.1" viewmodes="maximized">
     <tizen:application id="ImmichTzn1.ImmichTV" package="ImmichTzn1" required_version="2.3"/>
     <content src="index.html"/>
     <feature name="http://tizen.org/feature/screen.size.normal.1080.1920"/>

@@ -55,10 +55,17 @@
   function $(id) { return document.getElementById(id); }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function monthLabel(tb) { if (!tb) return ''; var y = tb.substr(0, 4), m = parseInt(tb.substr(5, 2), 10); return MONTHS[m - 1] + ' ' + y; }
-  function fmtDur(d) {  // "0:01:23.456" -> "1:23"
-    if (!d) return '';
-    var p = d.split(':'); if (p.length < 3) return '';
-    var h = parseInt(p[0], 10), m = parseInt(p[1], 10), s = Math.floor(parseFloat(p[2]));
+  function fmtDur(d) {  // Immich v2: "0:01:23.456", v3+: 83456 (ms) -> "1:23"
+    if (d === null || d === undefined || d === '') return '';
+    var h, m, s;
+    if (typeof d === 'number' || /^\d+(\.\d+)?$/.test(d)) {
+      var t = Math.floor(Number(d) / 1000);
+      h = Math.floor(t / 3600); m = Math.floor((t % 3600) / 60); s = t % 60;
+    } else {
+      var p = String(d).split(':'); if (p.length < 3) return '';
+      h = parseInt(p[0], 10); m = parseInt(p[1], 10); s = Math.floor(parseFloat(p[2]));
+    }
+    if (isNaN(h) || isNaN(m) || isNaN(s)) return '';
     var ss = (s < 10 ? '0' : '') + s;
     return h ? h + ':' + (m < 10 ? '0' : '') + m + ':' + ss : m + ':' + ss;
   }
