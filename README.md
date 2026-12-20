@@ -40,7 +40,7 @@ app is written for the old engine from the start.
 |---|---|
 | **Tested** | 2019 Samsung RU7400 series, Tizen 5.0 (Chromium 63) |
 | **Should work** | Other Samsung TVs on Tizen 3.0–6.x (2017–2021), and newer ones. Untested: reports welcome |
-| **Immich** | Tested against server v2.4.x. It uses only a few read-only endpoints, but a major Immich release could change them |
+| **Immich** | Tested against server v2.4.x and v3.4.x (1.1.1+ needed for v3). It uses only a few read-only endpoints, but a major Immich release could change them |
 | **Install machine** | **x86-64** Linux with Docker (a home server, a VM, a NAS that runs Docker), or Windows WSL2 with mirrored networking. Not ARM (Samsung's CLI is x86-64 only, so no Raspberry Pi), and not Docker Desktop on Mac/Windows, which lacks the host networking this needs |
 
 ## Remote controls
